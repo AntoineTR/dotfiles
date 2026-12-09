@@ -72,22 +72,31 @@ ln -sf ~/dotfiles/bin/osc52-copy ~/.local/bin/osc52-copy
 ln -sf ~/dotfiles/bin/claude-popup-toggle ~/.local/bin/claude-popup-toggle
 chmod +x ~/dotfiles/bin/claude-usage ~/dotfiles/bin/tmux-sessions ~/dotfiles/bin/osc52-copy ~/dotfiles/bin/claude-popup-toggle
 
-# add symlink for the hunk-review Claude Code skill (forked from the hunkdiff npm
-# package's bundled skill, with tmux-popup-aware launch behavior added)
+# add symlinks for every Claude Code skill in ~/dotfiles/skills into the
+# personal skills folder. Anything else in ~/.claude/skills (e.g. the
+# claude.ai-managed `synced` folder) is left alone. Notable ones:
+#   hunk-review - forked from the hunkdiff npm package's bundled skill, with
+#                 tmux-popup-aware launch behavior added
+#   pr-review   - opens a GitHub PR in Hunk and annotates it; depends on
+#                 hunk-review for resolve_host_session.sh
 mkdir -p ~/.claude/skills
-rm -rf ~/.claude/skills/hunk-review
-ln -s ~/dotfiles/.claude/skills/hunk-review ~/.claude/skills/hunk-review
-
-# add symlink for the pr-review skill (opens a GitHub PR in Hunk and annotates
-# it). Depends on hunk-review above for resolve_host_session.sh
-rm -rf ~/.claude/skills/pr-review
-ln -s ~/dotfiles/.claude/skills/pr-review ~/.claude/skills/pr-review
-chmod +x ~/dotfiles/.claude/skills/pr-review/scripts/open_pr_review.sh
+for skill in ~/dotfiles/skills/*/; do
+    name="$(basename "$skill")"
+    rm -rf ~/.claude/skills/"$name"
+    ln -s ~/dotfiles/skills/"$name" ~/.claude/skills/"$name"
+done
+chmod +x ~/dotfiles/skills/pr-review/scripts/open_pr_review.sh
 
 # add symlink kitty config
 mkdir -p ~/.config/kitty
 rm -rf ~/.config/kitty/kitty.conf
 ln -s ~/dotfiles/kitty/kitty.conf ~/.config/kitty/kitty.conf
+
+# add symlink rex config (tmux-like keys; see rex/init.lua). Only the file is
+# linked, so anything else rex keeps in ~/.config/rex stays out of the repo.
+mkdir -p ~/.config/rex
+rm -rf ~/.config/rex/init.lua
+ln -s ~/dotfiles/rex/init.lua ~/.config/rex/init.lua
 
 # mosh - use instead of ssh for roaming/high-latency connections
 ensure mosh

@@ -156,7 +156,7 @@ else
     for candidate in \
         "${script_dir}/../../hunk-review/scripts/resolve_host_session.sh" \
         "${HOME}/.claude/skills/hunk-review/scripts/resolve_host_session.sh" \
-        "${HOME}/dotfiles/.claude/skills/hunk-review/scripts/resolve_host_session.sh"; do
+        "${HOME}/dotfiles/skills/hunk-review/scripts/resolve_host_session.sh"; do
         if [ -x "$candidate" ]; then
             resolve="$candidate"
             break
